@@ -1,8 +1,5 @@
----
-name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
----
-
+---                                               name: cartoon-3d-short
+description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".      ---                                               
 # Cartoon 3D story short (three.js + Remotion)
 
 Proven example: **The Bridge That Fell for a Song**. It is an original 67 s short about the 1831 Broughton bridge and 74 soldiers marching in step.
@@ -75,17 +72,9 @@ User rules that apply:
 10. **Final render.**
     - The final video is NOT rendered with `remotion render`. Export the short as one standalone, zero-UI HTML file (esbuild bundle of the project plus Remotion shims; the project files are not modified):
       - In `export-html/entry.tsx` point the import at this video (`../templates/bridge/Bridge` becomes your `src/videos/<name>/` component and its frame-count export).
-      - Run `node export-html/build.mjs`. Output: `export-html/out/bridge.html` (1080x1920, 30 fps, autoplays, no UI, no audio, no files to load).
-      - "Do
-       not render to mp4. Do not mux audio. The
-       HTML file is the final picture
-       deliverable.
-    - Fix anything it finds, then run a deep Opus audit.
-11. **Deliver.** SendUserFile export-html/out/<name>.
-       html, plus the voiceover track voice/
-       voice.wav and the SFX track templates/
-       audio/stem_sfx.wav as separate files.
-       Update memory, write notes.
+      - Run `node export-html/build.mjs`. Output: `export-html/out/<name>.html` (1080x1920, 30 fps, autoplays, no UI, no audio, no files to load).
+      - Do not render to mp4. Do not mux audio. The HTML file is the final picture deliverable.
+11. **Deliver.** SendUserFile `export-html/out/<name>.html`, plus the voiceover track `voice/voice.wav` and the SFX track `templates/audio/stem_sfx.wav` as separate files. Update memory, write notes.
 
 ## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
 Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the
@@ -154,7 +143,6 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - Pixel-sized post parameters must scale with resolution: stills are at 0.5, the final (HTML export) at 1.0. R3F clamps dpr to ≥ 1, so `--scale 0.5` stills still render a 1080x1920 buffer.
 - (Stills and previews only, the final no longer uses Remotion.) **Disk:** every Remotion bundle copies `public/` (~1.3 GB) into `the temp folder\remotion-webpack-bundle-*` and never deletes it. 60+ GB filled the system drive during the bridge passes and a render died with ENOSPC. Always render with `export TEMP='<big drive>/remotion-tmp' TMP='<big drive>/remotion-tmp'` (bridge-stills.mjs sets it itself) and ask the user before deleting old bundle folders in the shared the temp folder (auto mode blocks the sweep). <big drive>/remotion-tmp fills too (~500 folders / 110 GB after the 4 bridge rounds): when a project is finished and nothing is rendering, delete its `remotion-webpack-bundle-*` and `puppeteer_dev_chrome_profile-*` folders there.
 - In JS strings write `"<big drive>/remotion-tmp"`, never `"<big drive>\remotion-tmp"` (`\r` becomes a carriage return).
-- The final video has no audio track (HTML export): mux with `-map 0:v:0 -map 1:a:0`.
 - Sub-agents can't write report files in this harness: ask them for a ≤150-word final message and save it yourself to `out/<name>/<n>/REPORT.md`.
 - Scratch `.ts` files inside `out/` break `tsc`: name them `.txt`.
 - Stills at 0.5 take 3-8 s each after a ~40 s bundle.
