@@ -76,11 +76,16 @@ User rules that apply:
     - The final video is NOT rendered with `remotion render`. Export the short as one standalone, zero-UI HTML file (esbuild bundle of the project plus Remotion shims; the project files are not modified):
       - In `export-html/entry.tsx` point the import at this video (`../templates/bridge/Bridge` becomes your `src/videos/<name>/` component and its frame-count export).
       - Run `node export-html/build.mjs`. Output: `export-html/out/bridge.html` (1080x1920, 30 fps, autoplays, no UI, no audio, no files to load).
-      - Render that HTML into the mp4 on the render server. `window.__player.setFrame(n)` (or `#f=N` in the URL) shows an exact frame, and `#manual` stops autoplay.
-    - Mux the audio with `-map 0:v:0 -map 1:a:0` (the HTML has no audio; use `mix.wav`).
-    - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
+      - "Do
+       not render to mp4. Do not mux audio. The
+       HTML file is the final picture
+       deliverable.
     - Fix anything it finds, then run a deep Opus audit.
-11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
+11. **Deliver.** SendUserFile export-html/out/<name>.
+       html, plus the voiceover track voice/
+       voice.wav and the SFX track templates/
+       audio/stem_sfx.wav as separate files.
+       Update memory, write notes.
 
 ## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
 Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the
