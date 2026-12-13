@@ -25,7 +25,7 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 2. You need [Remotion](https://www.remotion.dev/) with `@remotion/three`, plus Node, Python 3 and ffmpeg. For the final export, run `npm install` in `export-html/`.
 3. In Claude Code, say: *"Use the cartoon short skill and make a short about …"*.
 
-Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and the final video is exported as a standalone 1080p HTML file (`export-html/`) and rendered with the sound mix.
+Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and the final picture is exported as a standalone 1080p HTML file (export-html), delivered together with separate voiceover and SFX audio files.
 
 ## Notes
 - Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
